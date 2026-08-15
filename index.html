@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>DevShelf</title>
+
+  <meta
+    name="description"
+    content="A shared space to learn, discover and share practical technical resources."
+  />
+
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-hover: #172033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-2: #818cf8;
+      --border: rgba(255, 255, 255, 0.08);
+      --max-width: 1050px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin: auto;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+
+      backdrop-filter: blur(14px);
+      background: rgba(11, 15, 25, 0.85);
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 70px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+
+      list-style: none;
+
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* ================= HERO ================= */
+
+    .hero {
+      min-height: 78vh;
+
+      display: flex;
+      align-items: center;
+
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+
+      position: absolute;
+
+      width: 550px;
+      height: 550px;
+
+      top: -180px;
+      right: -150px;
+
+      background: radial-gradient(
+        circle,
+        rgba(96, 165, 250, 0.15),
+        transparent 70%
+      );
+
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      padding: 80px 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+
+      color: var(--accent);
+
+      background: rgba(96, 165, 250, 0.08);
+
+      border: 1px solid rgba(96, 165, 250, 0.18);
+
+      padding: 6px 13px;
+
+      border-radius: 999px;
+
+      font-size: 0.8rem;
+
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+
+      line-height: 1.02;
+
+      letter-spacing: -0.05em;
+
+      margin-bottom: 24px;
+    }
+
+    .gradient {
+      background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--accent-2)
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+
+      color: transparent;
+    }
+
+    .hero-description {
+      color: var(--muted);
+
+      font-size: clamp(1rem, 2vw, 1.15rem);
+
+      max-width: 680px;
+
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
+      padding: 11px 18px;
+
+      border-radius: 8px;
+
+      font-size: 0.9rem;
+      font-weight: 600;
+
+      transition: 0.2s ease;
+    }
+
+    .button-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .button-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .button-secondary:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    /* ================= SECTIONS ================= */
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-label {
+      color: var(--accent);
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.12em;
+
+      font-size: 0.75rem;
+
+      font-weight: 700;
+
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+
+      letter-spacing: -0.04em;
+
+      margin-bottom: 12px;
+    }
+
+    .section-description {
+      color: var(--muted);
+
+      max-width: 680px;
+
+      margin-bottom: 38px;
+    }
+
+    /* ================= ABOUT ================= */
+
+    .about {
+      max-width: 780px;
+    }
+
+    .about p {
+      color: var(--muted);
+
+      font-size: 1rem;
+
+      margin-bottom: 15px;
+    }
+
+    /* ================= TOPICS ================= */
+
+    .topics {
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 18px;
+    }
+
+    .topic-card {
+      background: var(--surface);
+
+      border: 1px solid var(--border);
+
+      border-radius: 14px;
+
+      padding: 25px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      min-height: 260px;
+
+      transition: 0.2s ease;
+    }
+
+    .topic-card:hover {
+      background: var(--surface-hover);
+
+      border-color: rgba(96, 165, 250, 0.25);
+
+      transform: translateY(-3px);
+    }
+
+    .topic-number {
+      color: var(--accent);
+
+      font-size: 0.75rem;
+
+      font-weight: 700;
+
+      margin-bottom: 18px;
+    }
+
+    .topic-card h3 {
+      font-size: 1.25rem;
+
+      margin-bottom: 7px;
+    }
+
+    .topic-tagline {
+      color: var(--text);
+
+      font-size: 0.9rem;
+
+      font-weight: 600;
+
+      margin-bottom: 15px;
+    }
+
+    .agenda {
+      color: var(--muted);
+
+      font-size: 0.88rem;
+
+      margin-bottom: 8px;
+    }
+
+    .goal {
+      color: var(--muted);
+
+      font-size: 0.88rem;
+
+      margin-bottom: 22px;
+    }
+
+    .topic-card .button {
+      margin-top: auto;
+
+      align-self: flex-start;
+    }
+
+    /* ================= CONTRIBUTE ================= */
+
+    .contribute {
+      background: var(--surface);
+
+      border: 1px solid var(--border);
+
+      border-radius: 18px;
+
+      padding: 45px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 30px;
+    }
+
+    .contribute-text {
+      max-width: 650px;
+    }
+
+    .contribute-text p {
+      color: var(--muted);
+
+      margin-top: 10px;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer {
+      border-top: 1px solid var(--border);
+
+      padding: 30px 0;
+
+      color: var(--muted);
+
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      gap: 20px;
+    }
+
+    .socials {
+      display: flex;
+
+      gap: 18px;
+    }
+
+    .socials a:hover {
+      color: var(--text);
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 750px) {
+
+      .topics {
+        grid-template-columns: 1fr;
+      }
+
+      .contribute {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 30px;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .container {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: 70vh;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- ================= NAVIGATION ================= -->
+
+  <nav>
+
+    <div class="container nav-inner">
+
+      <a href="#" class="logo">
+        DevShelf<span>.</span>
+      </a>
+
+      <ul class="nav-links">
+
+        <li>
+          <a href="#about">About</a>
+        </li>
+
+        <li>
+          <a href="#topics">Topics</a>
+        </li>
+
+        <li>
+          <a href="#contribute">Contribute</a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </nav>
+
+
+  <!-- ================= HERO ================= -->
+
+  <main>
+
+    <section class="hero">
+
+      <div class="container">
+
+        <div class="hero-content">
+
+          <span class="eyebrow">
+            A shared space for learning
+          </span>
+
+          <h1>
+            Learn.<br />
+            Share.<br />
+            <span class="gradient">Grow together.</span>
+          </h1>
+
+          <p class="hero-description">
+            A place to discover practical technical knowledge,
+            explore learning resources, and share what you know
+            with others.
+          </p>
+
+          <div class="buttons">
+
+            <a
+              href="#topics"
+              class="button button-primary"
+            >
+              Explore Topics
+            </a>
+
+            <a
+              href="#contribute"
+              class="button button-secondary"
+            >
+              Share a Resource
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section id="about">
+
+      <div class="container">
+
+        <div class="section-label">
+          About DevShelf
+        </div>
+
+        <div class="about">
+
+          <h2>
+            Knowledge is better when it's shared.
+          </h2>
+
+          <p>
+            DevShelf is a shared space for practical
+            technical learning. The goal is simple: make useful
+            knowledge easy to discover, understand and reuse.
+          </p>
+
+          <p>
+            Resources can include presentation material,
+            setup guides, notes, examples, cheat sheets and
+            anything else that can help someone learn.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= TOPICS ================= -->
+
+    <section id="topics">
+
+      <div class="container">
+
+        <div class="section-label">
+          DevShelf Topics
+        </div>
+
+        <h2>
+          Explore and learn
+        </h2>
+
+        <p class="section-description">
+          Browse practical topics and find resources that
+          can help you get started or go deeper.
+        </p>
+
+
+        <div class="topics" id="topics-list">
+          <!-- Topic cards are generated from the TOPICS array in topics.js -->
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= CONTRIBUTE ================= -->
+
+    <section id="contribute">
+
+      <div class="container">
+
+        <div class="contribute">
+
+          <div class="contribute-text">
+
+            <div class="section-label">
+              Contribute
+            </div>
+
+            <h2>
+              Have something useful to share?
+            </h2>
+
+            <p>
+              Add your guides, notes, presentations, examples
+              or other learning resources and help someone
+              else learn.
+            </p>
+
+          </div>
+
+          <!-- REPLACE WITH YOUR CONTRIBUTION LINK -->
+
+          <a
+            href="https://github.com/YOUR_USERNAME/YOUR_REPO"
+            target="_blank"
+            class="button button-primary"
+          >
+            Share a Resource →
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    <div class="container footer-inner">
+
+      <div>
+        © 2026 DevShelf
+      </div>
+
+      <div class="socials">
+
+        <a
+          href="https://github.com/YOUR_USERNAME"
+          target="_blank"
+        >
+          GitHub
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <script src="topics.js"></script>
+  <script>
+    // Renders each entry in TOPICS (topics.js) as a .topic-card in the
+    // Topics section. To add a new resource, just add an object to the
+    // TOPICS array in topics.js — no HTML editing required.
+    (function renderTopics() {
+      const list = document.getElementById("topics-list");
+
+      TOPICS.forEach((topic, index) => {
+        const number = String(index + 1).padStart(2, "0");
+
+        const article = document.createElement("article");
+        article.className = "topic-card";
+
+        article.innerHTML = `
+          <div class="topic-number">TOPIC ${number}</div>
+          <h3>${topic.title}</h3>
+          <p class="topic-tagline">${topic.tagline}</p>
+          <p class="agenda"><strong>Agenda:</strong> ${topic.agenda}</p>
+          <p class="goal"><strong>Goal:</strong> ${topic.goal}</p>
+          <a href="${topic.link}" target="_blank" class="button button-secondary">
+            ${topic.linkText || "View Resources →"}
+          </a>
+        `;
+
+        list.appendChild(article);
+      });
+    })();
+  </script>
+
+</body>
+</html>
+
