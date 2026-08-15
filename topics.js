@@ -14,28 +14,12 @@
 
 const TOPICS = [
   {
-    title: "Demystifying GitHub",
-    tagline: "From code on your machine to collaboration.",
-    agenda:
-      "Git vs GitHub, repositories, commits, branches and pull requests.",
-    goal: "Understand the GitHub workflow and start collaborating confidently.",
-    link: "https://github.com/YOUR_USERNAME/YOUR_REPO/tree/main/github",
-  },
-  {
     title: "Getting Started with VS Code",
     tagline: "Set up your environment and start building.",
     agenda:
       "VS Code, Python, Git Bash, extensions, terminal and project navigation.",
     goal: "Set up a productive development environment and confidently navigate a project.",
-    link: "https://github.com/YOUR_USERNAME/YOUR_REPO/tree/main/vscode",
-  },
-  {
-    title: "Coming Soon",
-    tagline: "More knowledge to explore.",
-    agenda: "New topics, guides and practical resources will be added here.",
-    goal: "Keep growing the shared DevShelf library.",
-    link: "https://github.com/YOUR_USERNAME/YOUR_REPO",
-    linkText: "View GitHub →",
+    link: "https://github.com/harjasdt/devshelf/tree/main/resources/vscode",
   },
 
   // Add your new resource here, e.g.:
@@ -44,6 +28,6 @@ const TOPICS = [
   //   tagline: "Package it once, run it anywhere.",
   //   agenda: "Images, containers, Dockerfiles and docker-compose basics.",
   //   goal: "Containerize a simple app and run it locally.",
-  //   link: "https://github.com/YOUR_USERNAME/YOUR_REPO/tree/main/docker",
+  //   link: "https://github.com/harjasdt/devshelf/tree/main/docker",
   // },
 ];

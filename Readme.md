@@ -26,7 +26,7 @@ The Topics section on the homepage is generated from the `TOPICS` array in
 
 1. **Location:** All resource files **must** be placed inside the `resources/` folder (or appropriate subfolders inside `resources/`).
 2. **How to Submit:** To add a new resource or update an existing one and add a matching entry to the `TOPICS` array in `topics.js`, create a feature branch and **raise a Pull Request (PR)**.
-3. **Naming Convention:** Use lowercase with hyphens for filenames (e.g., `resources/python-async-guide.md`).
+3. **Naming Convention:** Must havea Readme.md that helps users to navigate (e.g., `resources/Readme.md`).
 4. **Quality:** Ensure all links work, code snippets are tested, and explanations are clear and concise.
 
 ---
@@ -38,7 +38,7 @@ Follow these steps to contribute a new resource or update an existing one:
 ### Step 1: Clone the Repository
 Open your terminal (or Git Bash) and run:
 ```bash
-git clone [https://github.com/YOUR-USERNAME/devshelf.git](https://github.com/YOUR-USERNAME/devshelf.git)
+git clone https://github.com/harjasdt/devshelf.git
 cd devshelf
 ```
 
@@ -61,7 +61,7 @@ renders the card on the homepage, so you don't need to touch `index.html`:
   tagline: "Package it once, run it anywhere.",
   agenda: "Images, containers, Dockerfiles and docker-compose basics.",
   goal: "Containerize a simple app and run it locally.",
-  link: "https://github.com/YOUR_USERNAME/YOUR_REPO/tree/main/docker",
+  link: "https://github.com/harjasdt/devshelf/tree/main/docker",
 },
 ```
 

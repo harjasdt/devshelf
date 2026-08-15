@@ -66,8 +66,6 @@ Make Git Bash your default integrated terminal inside VS Code:
 
 ## Step 4: Create, Commit, and Push Your First Repository
 
-### Method A: Initialize a New Local Repo and Push to GitHub
-
 ```bash
 # 1. Navigate to your project folder (or create one)
 mkdir my-python-project
@@ -79,45 +77,18 @@ git init
 # 3. Create a sample Python file
 echo "print('Hello, GitHub!')" > main.py
 
-# 4. Create a .gitignore file
-echo "__pycache__/\n*.pyc\n.venv/" > .gitignore
-
-# 5. Stage and Commit your files
+# 4. Stage and commit your files
 git add .
 git commit -m "Initial commit"
 
-# 6. Create a remote GitHub repo using GitHub CLI and push directly
-gh repo create my-python-project --public --source=. --remote=origin --push
-```
-
----
-
-### Method B: Connecting Existing Repo / Manual Push
-
-If you already created a repository on [github.com](https://github.com):
-
-```bash
-# Navigate to project folder
-cd /path/to/your/project
-
-# Initialize Git
-git init
-
-# Add files & commit
-git add .
-git commit -m "Initial commit"
-
-# Rename default branch to main
+# 5. Create a new repository on GitHub, then link and push
 git branch -M main
-
-# Add remote URL (replace username and repo-name)
-git remote add origin [https://github.com/USERNAME/REPO-NAME.git](https://github.com/USERNAME/REPO-NAME.git)
-
-# Push code to GitHub
+git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
 git push -u origin main
 ```
 
 ---
+
 
 ## 💡 Troubleshooting & Useful Commands
 
