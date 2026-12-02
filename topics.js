@@ -22,6 +22,14 @@ const TOPICS = [
     link: "https://github.com/harjasdt/devshelf/tree/main/resources/vscode",
   },
 
+  {
+    title: "Keyboard-Friendly Category Navigation",
+    tagline: "Build a small navigation with clear current and focus states.",
+    agenda: "HTML navigation landmarks, aria-current, CSS focus and testing steps.",
+    goal: "Create a three-page example and identify remaining accessibility checks.",
+    link: "https://github.com/harjasdt/devshelf/tree/main/resources/category-navigation",
+  },
+
   // Add your new resource here, e.g.:
   // {
   //   title: "Intro to Docker",
